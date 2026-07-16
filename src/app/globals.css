@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #FFFDF7;
+  --foreground: #1a1a1a;
+  --cream: #FFFEF2;
+  --cream-dark: #F5F0E0;
+  --surface: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --border: #E8E0D0;
+  --muted: #6B6B6B;
+  --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  --card-shadow-hover: 0 8px 40px rgba(0, 0, 0, 0.12);
+  --glow-mango: 0 0 40px rgba(255, 193, 7, 0.15);
+}
+
+.dark {
+  --background: #0D0D0D;
+  --foreground: #F5F0E0;
+  --surface: #1A1A1A;
+  --surface-elevated: #242424;
+  --border: #2A2A2A;
+  --muted: #888888;
+  --cream: #1A1710;
+  --cream-dark: #141210;
+  --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+  --card-shadow-hover: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-dm-sans, "DM Sans", system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(255, 193, 7, 0.3);
+  color: #1a1a1a;
+}
+
+.dark ::selection {
+  background: rgba(255, 193, 7, 0.4);
+  color: #F5F0E0;
+}
+
+@layer utilities {
+  .gradient-mango {
+    background: linear-gradient(135deg, #FFC107, #FF9800, #FF6F00);
+    background-size: 200% 200%;
+    animation: gradient-shift 4s ease infinite;
+  }
+
+  .gradient-leaf {
+    background: linear-gradient(135deg, #7CB342, #558B2F, #33691E);
+    background-size: 200% 200%;
+    animation: gradient-shift 4s ease infinite;
+  }
+
+  .gradient-warm {
+    background: linear-gradient(135deg, #FFF3C4, #FFE588, #FFD54F);
+    background-size: 200% 200%;
+    animation: gradient-shift 6s ease infinite;
+  }
+
+  .gradient-hero {
+    background: linear-gradient(
+      160deg,
+      #FFFEF2 0%,
+      #FFF3C4 25%,
+      #FFE588 50%,
+      #FFD54F 75%,
+      #FFF3C4 100%
+    );
+    background-size: 300% 300%;
+    animation: gradient-shift 8s ease infinite;
+  }
+
+  .dark .gradient-hero {
+    background: linear-gradient(
+      160deg,
+      #0D0D0D 0%,
+      #1A1508 25%,
+      #2A2010 50%,
+      #1A1508 75%,
+      #0D0D0D 100%
+    );
+    background-size: 300% 300%;
+    animation: gradient-shift 8s ease infinite;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .dark .glass {
+    background: rgba(26, 26, 26, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 20px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--card-shadow);
+  }
+
+  .glass-card:hover {
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-4px);
+  }
+
+  .dark .glass-card {
+    background: rgba(36, 36, 36, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .dark .glass-card:hover {
+    background: rgba(36, 36, 36, 0.8);
+  }
+
+  .text-gradient-mango {
+    background: linear-gradient(135deg, #FF8F00, #FFC107, #FF6F00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-leaf {
+    background: linear-gradient(135deg, #558B2F, #7CB342, #33691E);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shadow-mango {
+    box-shadow: 0 4px 24px rgba(255, 193, 7, 0.15);
+  }
+
+  .shadow-mango-lg {
+    box-shadow: 0 8px 40px rgba(255, 193, 7, 0.2);
+  }
+
+  .hover-glow:hover {
+    box-shadow: var(--glow-mango);
+  }
+
+  .magnetic-btn {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .magnetic-btn:hover {
+    transform: scale(1.05);
+  }
+
+  .magnetic-btn:active {
+    transform: scale(0.98);
+  }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FFD54F;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FFC107;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #1A1A1A;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #3A3018;
+}
